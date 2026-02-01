@@ -24,10 +24,10 @@ This package provides a desktop application wrapper for Google Voice using [Nati
 
 ```bash
 # Using yay (recommended)
-yay -S google-voice-nativefier
+yay -S google-voice-nativefier-mod
 
 # Using paru
-paru -S google-voice-nativefier
+paru -S google-voice-nativefier-mod
 ```
 
 ### Manual Build from Source
