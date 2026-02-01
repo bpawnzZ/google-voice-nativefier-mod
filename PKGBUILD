@@ -16,18 +16,28 @@ sha256sums=('44bd668b8f1e85909bb36ad6e464a95046854cb8c573e1343c03edebadc653cd'
 appname=google-voice-desktop
         
 build() {
-    nativefier "voice.google.com"  --name $appname \
+    cd "$srcdir"
+    nativefier "voice.google.com" --name $appname \
         --icon icon.png \
-	--user-agent " Mozilla/5.0 (Windows NT 10.0; rv:103.0) Gecko/20100101 Firefox/103.0" \
-	--counter --inject counter.js
+        --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0" \
+        --internal-urls ".*google\.com.*" \
+        --strict-internal-urls \
+        --electron-args "--enable-features=WebRTCPipeWireCapturer,WebRTC-H264WithOpenH264FFmpeg \
+        --audio-process-high-priority \
+        --system-aec-enabled \
+        --alsa-enable-upsampling \
+        --audio-output-sample-rate=48000 \
+        --alsa-output-buffer-size=1024" \
+        --counter --inject counter.js
 }
 
 package() {
     install -d "$pkgdir"/opt "$pkgdir"/usr/{bin,share/pixmaps}
     install -Dm644 run.desktop "$pkgdir"/usr/share/applications/$appname.desktop
-    
-    cp -rL $appname-linux-* "$pkgdir"/opt/$pkgname
+
+    # Copy the built app from $srcdir where Nativefier output it
+    cp -rL "$srcdir"/$appname-linux-* "$pkgdir"/opt/$pkgname
     ln -sf /opt/$pkgname/$appname "$pkgdir"/usr/bin/$appname
-    ln -sf /opt/$pkgname/resources/app/icon.png "$pkgdir"/usr/share/pixmaps/$appname.png    
+    ln -sf /opt/$pkgname/resources/app/icon.png "$pkgdir"/usr/share/pixmaps/$appname.png
     chmod 644 "$pkgdir"/opt/$pkgname/resources/app/nativefier.json
 }
