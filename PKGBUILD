@@ -22,7 +22,15 @@ build() {
         --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0" \
         --internal-urls ".*google\.com.*" \
         --strict-internal-urls \
-        --electron-args "--enable-features=WebRTCPipeWireCapturer,WebRTC-H264WithOpenH264FFmpeg \
+        --electron-args "--ozone-platform=wayland \
+        --lang=en-US \
+        --num-raster-threads=4 \
+        --enable-zero-copy \
+        --enable-main-frame-before-activation \
+        --enable-features=GlobalVaapiLock,JavaScriptExperimentalSharedMemory,VaapiVideoDecodeLinuxGL,WaylandPerSurfaceScale,WaylandTextInputV3,WebRTCPipeWireCapturer,WebRTC-H264WithOpenH264FFmpeg \
+        --disable-features=EyeDropper \
+        --change-stack-guard-on-fork=enable \
+        --force-gpu-mem-available-mb=128 \
         --audio-process-high-priority \
         --system-aec-enabled \
         --alsa-enable-upsampling \
