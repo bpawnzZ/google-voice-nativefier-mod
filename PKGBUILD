@@ -22,7 +22,7 @@ build() {
         --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0" \
         --internal-urls ".*google\.com.*" \
         --strict-internal-urls \
-        --electron-args "--ozone-platform=wayland \
+        --electron-args "--ozone-platform=wayland,WebRTCPipeWireCapturer,WebRTC-H264WithOpenH264FFmpeg \
         --lang=en-US \
         --num-raster-threads=4 \
         --enable-zero-copy \
